@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitSplit — atomic Stellar split payouts</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;background:#0b1020;color:#e8ecf8}
+input,textarea,button{width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #334;background:#141b33;color:#e8ecf8;box-sizing:border-box}
+button{background:#5b5bd6;border:0;font-weight:700;cursor:pointer}code{word-break:break-all;color:#9fd}
+.card{background:#141b33;border:1px solid #334;border-radius:12px;padding:1rem;margin:.6rem 0}</style></head>
+<body><h1>🛰️ OrbitSplit</h1>
+<p>Split one Stellar payment across a whole team in <b>one atomic transaction</b> —
+one signature, all-or-nothing, no custodian. Or hand each person a SEP-7 pay link.</p>
+<label>Total (XLM)<input id="total" value="100"></label>
+<label>Recipients — one per line: <code>ADDRESS weight label</code>
+<textarea id="recips" rows="4">GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN 2 designer
+GCEZWKCA5VLDNRLN3RPRJMRZOX3Z6G5CHCGSNFHEYVXM3XOJMDS674JZ 1 developer
+GANGVE4FKZC3QWKQZ2SDNCVVKW323ZWEPCDZN32MQRTQW3ZHWCO5MQEH 1 writer</textarea></label>
+<button onclick="run()">Compute exact split</button><div id="out"></div>
+<script>
+// Same largest-remainder stroop math as orbitsplit/core.py (BigInt = exact).
+function split(totalXlm, rows){
+  const total = BigInt(Math.round(parseFloat(totalXlm)*1e7));
+  const wsum = rows.reduce((a,r)=>a+BigInt(r.w),0n);
+  let floors = rows.map(r=>total*BigInt(r.w)/wsum);
+  let rems = rows.map(r=>total*BigInt(r.w)%wsum);
+  let left = total - floors.reduce((a,b)=>a+b,0n);
+  [...rows.keys()].sort((a,b)=>rems[a]===rems[b]?a-b:(rems[a]>rems[b]?-1:1))
+    .slice(0,Number(left)).forEach(i=>floors[i]++);
+  return floors;
+}
+function run(){
+  const rows = document.getElementById('recips').value.trim().split('\n').map(l=>{
+    const [addr,w,label]=l.trim().split(/\s+/); return {addr,w:parseInt(w||'1'),label:label||''};});
+  const bad = rows.find(r=>!/^G[A-Z2-7]{55}$/.test(r.addr));
+  const out = document.getElementById('out');
+  if(bad){ out.innerHTML='<div class="card">⚠️ Invalid address format: <code>'+bad.addr+'</code> (full checksum validation runs in the Python core)</div>'; return; }
+  const shares = split(document.getElementById('total').value, rows);
+  out.innerHTML = rows.map((r,i)=>{
+    const xlm = (Number(shares[i])/1e7).toString();
+    const uri = 'stellar:pay?destination='+r.addr+'&amount='+xlm+'&memo=orbitsplit&memo_type=MEMO_TEXT';
+    return '<div class="card"><b>'+r.label+'</b> — '+xlm+' XLM ('+shares[i]+' stroops)<br><code>'+r.addr+'</code><br><a href="'+uri+'"><code>'+uri+'</code></a></div>';
+  }).join('') + '<p>✅ Shares sum exactly to the total, to the stroop. Submit them as payment operations in a single Stellar transaction for an atomic payout.</p>';
+}
+run();
+</script></body></html>

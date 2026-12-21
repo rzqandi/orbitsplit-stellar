@@ -1,0 +1,37 @@
+{
+  "network": "stellar-testnet",
+  "invoice_id": "orb_d46f8206227542c8",
+  "sender": "GA3NGLWFJS5AMQ4S3T56GSZSKNMEQBUL4BL3RKTPAYHD6QJCREGHFFMV",
+  "shares": [
+    {
+      "address": "GC2FCICBK37TBQVN66HTO7OV6M7Q7V6XF3PEIMSO7PW3UYNYCJ2VGL4L",
+      "label": "designer",
+      "weight": 2,
+      "xlm": "15",
+      "stroops": 150000000,
+      "sep7_uri": "stellar:pay?destination=GC2FCICBK37TBQVN66HTO7OV6M7Q7V6XF3PEIMSO7PW3UYNYCJ2VGL4L&amount=15&memo=orbitsplit&memo_type=MEMO_TEXT&msg=OrbitSplit%20testnet%20proof"
+    },
+    {
+      "address": "GDBF23NBSKGDLUJEBVFZXMOU3RZX5PBAJID4L67SKTP37F6OSF7TSZKD",
+      "label": "developer",
+      "weight": 1,
+      "xlm": "7.5",
+      "stroops": 75000000,
+      "sep7_uri": "stellar:pay?destination=GDBF23NBSKGDLUJEBVFZXMOU3RZX5PBAJID4L67SKTP37F6OSF7TSZKD&amount=7.5&memo=orbitsplit&memo_type=MEMO_TEXT&msg=OrbitSplit%20testnet%20proof"
+    },
+    {
+      "address": "GBTU6ZP6JMLITV4MAU77WZ3Y3H2E2JQ46ULMBT6UD6VT7C3EAZ7JX6Q7",
+      "label": "writer",
+      "weight": 1,
+      "xlm": "7.5",
+      "stroops": 75000000,
+      "sep7_uri": "stellar:pay?destination=GBTU6ZP6JMLITV4MAU77WZ3Y3H2E2JQ46ULMBT6UD6VT7C3EAZ7JX6Q7&amount=7.5&memo=orbitsplit&memo_type=MEMO_TEXT&msg=OrbitSplit%20testnet%20proof"
+    }
+  ],
+  "transaction_hash": "70579b030c9cf420f793fa0e667afe1fbc6950639b2d444ac47955d3132df727",
+  "ledger": 6369702,
+  "operations_in_one_atomic_tx": 3,
+  "verify": "https://horizon-testnet.stellar.org/transactions/70579b030c9cf420f793fa0e667afe1fbc6950639b2d444ac47955d3132df727",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/70579b030c9cf420f793fa0e667afe1fbc6950639b2d444ac47955d3132df727",
+  "note": "Ephemeral testnet accounts; secret keys were never written to disk."
+}
